@@ -1,0 +1,3 @@
+module.exports=[(()=>{"use strict";return[60168,a=>{var b=a.i(7997),c=a.i(28300);a.s(["default",0,function(){return(0,b.jsx)(c.StoryContainer,{})}])},43313,a=>{let b=(0,a.i(11857).registerClientReference)(function(){throw Error("Attempted to call StoryContainer() from the server but StoryContainer is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"[project]/src/components/StoryContainer.tsx","StoryContainer");a.s(["StoryContainer",0,b])},28300,a=>{var b=a.i(43313);a.n(b)}]})(),28004,function(a){a.n(a.i(60168))}];
+
+//# sourceMappingURL=src_04zfnbl8jsmn5._.js.map

@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-hand: var(--font-caveat), cursive;
+}
+
+:root {
+  --accent-primary: #d9727b;
+  --accent-secondary: #e6c28b;
+  --bg-base: #160e11;
+  --paper: #f6efe6;
+  --paper-ink: #2c1c1b;
+}
+
+html,
+body {
+  background-color: var(--bg-base);
+  color: #faf3ea;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+/* Warm 35mm film grain overlay */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.065;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+/* Subtle candlelight breathing */
+@keyframes candleBreathA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(6%, -4%, 0) scale(1.08);
+    opacity: 0.56;
+  }
+}
+
+@keyframes candleBreathB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.34;
+  }
+  50% {
+    transform: translate3d(-5%, 5%, 0) scale(1.1);
+    opacity: 0.46;
+  }
+}
+
+@keyframes floatMote {
+  0% {
+    transform: translate3d(0, 12px, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(8px, -70px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes vinylSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-candle-a {
+  animation: candleBreathA 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-candle-b {
+  animation: candleBreathB 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-mote {
+  animation: floatMote var(--dur, 9s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-vinyl {
+  animation: vinylSpin 11s linear infinite;
+  will-change: transform;
+}
+
+.animate-vinyl-paused {
+  animation: vinylSpin 11s linear infinite;
+  animation-play-state: paused;
+}
+
+/* Letterpress & aged cream paper textures */
+.paper-cream {
+  background-color: #f6efe6;
+  background-image:
+    radial-gradient(rgba(44, 28, 27, 0.035) 1px, transparent 0),
+    linear-gradient(
+      175deg,
+      rgba(255, 252, 247, 0.72) 0%,
+      rgba(241, 231, 217, 0.9) 55%,
+      rgba(233, 220, 202, 0.96) 100%
+    );
+  background-size: 14px 14px, 100% 100%;
+}
+
+/* Receipt jagged paper edges (matches warm cream #f6efe6) */
+.receipt-edge-top {
+  background-image: linear-gradient(135deg, transparent 50%, #f6efe6 50%),
+    linear-gradient(225deg, transparent 50%, #f6efe6 50%);
+  background-size: 14px 10px;
+  background-repeat: repeat-x;
+}
+
+.receipt-edge-bottom {
+  background-image: linear-gradient(45deg, transparent 50%, #ebe0cf 50%),
+    linear-gradient(315deg, transparent 50%, #ebe0cf 50%);
+  background-size: 14px 10px;
+  background-repeat: repeat-x;
+}
+
+/* Masking tape strip for Polaroids */
+.washi-tape {
+  background: linear-gradient(
+    90deg,
+    rgba(230, 194, 139, 0.42),
+    rgba(246, 239, 230, 0.56),
+    rgba(230, 194, 139, 0.38)
+  );
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(2px);
+}
+
+/* Subtle scrollbar inside letter modal */
+.scrollbar-warm::-webkit-scrollbar {
+  width: 3px;
+}
+.scrollbar-warm::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-warm::-webkit-scrollbar-thumb {
+  background: rgba(44, 28, 27, 0.22);
+  border-radius: 999px;
+}
+
+.select-text-safe {
+  user-select: text;
+  -webkit-user-select: text;
+}
